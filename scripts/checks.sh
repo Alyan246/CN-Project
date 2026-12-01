@@ -1,5 +1,4 @@
 #!/bin/bash
-# Sanity checks. Run as root.
 echo "--- Host A -> Host B (must FAIL before the VPN)"
 ip netns exec ha ping -c2 -W1 10.2.0.10 && echo "UNEXPECTED: reachable" || echo "OK: unreachable"
 echo "--- traceroute (stops at GW-A)"
