@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Minimal GUI for the CN VPN lab.
-
-Run from a normal terminal, inside the project folder:  python3 gui.py
-The buttons run the existing scripts. It asks for your sudo password once
-(kept in memory only). Needs tkinter (Arch: tk, Debian/Ubuntu: python3-tk,
-Fedora: python3-tkinter).
-"""
 import os
 import queue
 import subprocess

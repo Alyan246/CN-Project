@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot setup for the VPN lab. Works on Fedora, Arch, Debian/Ubuntu, openSUSE.
+
 set -e
 
 if command -v dnf >/dev/null; then
@@ -27,8 +27,6 @@ fi
 getent group wireshark >/dev/null && sudo usermod -aG wireshark "$USER" || true
 sudo modprobe wireguard 2>/dev/null || true
 sudo modprobe sch_netem 2>/dev/null || true
-
-# Self-check: tells you exactly what is missing
 ok=1
 chk() { if eval "$2" >/dev/null 2>&1; then echo "OK       $1"; else echo "MISSING  $1"; ok=0; fi; }
 chk "network namespaces" "sudo ip netns add _t && sudo ip netns del _t"

@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds the lab topology. Run as root.
+# sudo building the topo
 set -e
 for n in ha gwa rinet gwb hb ra; do ip netns add $n; ip -n $n link set lo up; done
 
-mklink() { # ns1 if1 ip1 ns2 if2 ip2
+mklink() {
   ip link add "$2" type veth peer name "$5"
   ip link set dev "$2" netns "$1"
   ip link set dev "$5" netns "$4"
@@ -25,6 +25,5 @@ ip -n gwa route add default via 198.51.100.1
 ip -n gwb route add default via 203.0.113.1
 ip -n ra  route add default via 192.0.2.1
 
-# 20 ms RTT (10 ms per egress), 100 Mbit/s bottleneck
 for i in a b c; do ip netns exec rinet tc qdisc add dev $i root netem delay 10ms rate 100mbit; done
 echo "topology up"
